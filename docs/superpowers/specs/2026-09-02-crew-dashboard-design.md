@@ -13,7 +13,7 @@ through Claude in a session.
 
 ## Goal
 
-A local, real-time web dashboard, shipped as part of the claude-crew
+A local, real-time web dashboard, shipped as part of the crew-mates
 **scaffold** (usable by any project bootstrapped from the template — not
 specific to this repo), that visualizes and manages:
 - Tasks (TODO / CURRENT_TASKS / PAUSED / ICEBOX)

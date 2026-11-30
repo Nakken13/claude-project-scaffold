@@ -1,8 +1,8 @@
-# claude-crew Marketplace Plugin Implementation Plan
+# crew-mates Marketplace Plugin Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Package `claude-crew` as an installable Claude Code plugin, distributed via a marketplace hosted in this same repo (`/plugin marketplace add Nakken13/claude-crew` → `/plugin install claude-crew@claude-crew`).
+**Goal:** Package `crew-mates` as an installable Claude Code plugin, distributed via a marketplace hosted in this same repo (`/plugin marketplace add Nakken13/crew-mates` → `/plugin install crew-mates@crew-mates`).
 
 **Architecture:** New top-level plugin directories (`.claude-plugin/`, `skills/`, `agents/`, `hooks/`, `scripts/`, `template/`) hold the plugin's distributable artifacts, built by **copying** (never moving) from this repo's existing `.claude/skills/crew-*`, `.claude/agents/`, `crew/crew_hook.py`, `crew/spec_to_task_hook.py`, and `~/.claude/templates/project-scaffold/`. This repo's own `.claude/`, `crew/`, and root docs stay untouched and keep dogfooding exactly as today — per the approved spec's explicit non-goal, and because this repo's own session hooks run live against those files right now; moving/deleting them mid-plan would break this very session. De-duplicating (self-installing the plugin locally and retiring the local copies) is an explicit follow-up, not part of this plan.
 
@@ -43,7 +43,7 @@ Create `scripts/dev/verify_plugin_package.py`:
 
 ```python
 #!/usr/bin/env python3
-"""Structural integrity checks for the claude-crew plugin package.
+"""Structural integrity checks for the crew-mates plugin package.
 
 Run directly: python scripts/dev/verify_plugin_package.py
 Exits 0 if every check passes, 1 otherwise (with problems printed).
@@ -85,8 +85,8 @@ def check_manifests(repo_root: Path) -> list[str]:
             plugins = data.get("plugins")
             if not plugins or not isinstance(plugins, list):
                 problems.append(f"{marketplace_path} missing non-empty 'plugins' list")
-            elif not any(p.get("name") == "claude-crew" for p in plugins):
-                problems.append(f"{marketplace_path} 'plugins' list has no entry named claude-crew")
+            elif not any(p.get("name") == "crew-mates" for p in plugins):
+                problems.append(f"{marketplace_path} 'plugins' list has no entry named crew-mates")
 
     return problems
 
@@ -122,7 +122,7 @@ Create `.claude-plugin/plugin.json` (adjust fields per Step 1's real schema find
 
 ```json
 {
-  "name": "claude-crew",
+  "name": "crew-mates",
   "version": "0.1.0",
   "description": "File-based task lifecycle + multi-agent collision prevention for Claude Code.",
   "author": {
@@ -130,7 +130,7 @@ Create `.claude-plugin/plugin.json` (adjust fields per Step 1's real schema find
     "url": "https://github.com/Nakken13"
   },
   "license": "MIT",
-  "homepage": "https://github.com/Nakken13/claude-crew"
+  "homepage": "https://github.com/Nakken13/crew-mates"
 }
 ```
 
@@ -138,14 +138,14 @@ Create `.claude-plugin/marketplace.json` (adjust per Step 1 findings if differen
 
 ```json
 {
-  "name": "claude-crew",
+  "name": "crew-mates",
   "owner": {
     "name": "Nakken13",
     "url": "https://github.com/Nakken13"
   },
   "plugins": [
     {
-      "name": "claude-crew",
+      "name": "crew-mates",
       "source": ".",
       "description": "File-based task lifecycle + multi-agent collision prevention for Claude Code."
     }
@@ -164,7 +164,7 @@ Expected: `PASS (1 check(s))`
 
 ```bash
 git add .claude-plugin/plugin.json .claude-plugin/marketplace.json scripts/dev/verify_plugin_package.py
-git commit -m "feat: add plugin + marketplace manifests for claude-crew"
+git commit -m "feat: add plugin + marketplace manifests for crew-mates"
 ```
 
 ---
@@ -520,8 +520,8 @@ Replace the "Steps" step 1 block (originally lines 21-58 in the source `.claude/
 0. **Check the plugin installation**: if `${CLAUDE_PLUGIN_ROOT}` is not
    set or does not resolve to an existing directory, this skill is running
    outside a plugin context — stop immediately and tell the user to install
-   the plugin first (`/plugin marketplace add Nakken13/claude-crew` then
-   `/plugin install claude-crew@claude-crew`) before re-running `/crew-init`.
+   the plugin first (`/plugin marketplace add Nakken13/crew-mates` then
+   `/plugin install crew-mates@crew-mates`) before re-running `/crew-init`.
    Never attempt a partial copy in that case.
 1. **Copy** into the project root (without overwriting a file that is already
    present and filled in), from `${CLAUDE_PLUGIN_ROOT}/template/`: `CLAUDE.md`,
@@ -599,9 +599,9 @@ def check_readme_has_marketplace_install(repo_root: Path) -> list[str]:
     problems = []
     readme = repo_root / "README.md"
     text = readme.read_text(encoding="utf-8")
-    if "/plugin marketplace add Nakken13/claude-crew" not in text:
+    if "/plugin marketplace add Nakken13/crew-mates" not in text:
         problems.append(f"{readme} missing the /plugin marketplace add command")
-    if "/plugin install claude-crew@claude-crew" not in text:
+    if "/plugin install crew-mates@crew-mates" not in text:
         problems.append(f"{readme} missing the /plugin install command")
     return problems
 
@@ -631,8 +631,8 @@ Read the current "Quick start" section first (`grep -n "Quick start" README.md`)
 ### 🔌 Install via marketplace (recommended)
 
 ```
-/plugin marketplace add Nakken13/claude-crew
-/plugin install claude-crew@claude-crew
+/plugin marketplace add Nakken13/crew-mates
+/plugin install crew-mates@crew-mates
 /crew-init
 ```
 
@@ -658,7 +658,7 @@ git commit -m "docs: add marketplace install instructions to README"
 
 ## After this plan
 
-- `crew/TESTS/DEV/marketplace-plugin.md` (🖱️): end-to-end `/plugin marketplace add Nakken13/claude-crew` → `/plugin install claude-crew@claude-crew` → `/crew-init` on a throwaway project, from a clean Claude Code profile — cannot be scripted in this plan, run manually once published.
+- `crew/TESTS/DEV/marketplace-plugin.md` (🖱️): end-to-end `/plugin marketplace add Nakken13/crew-mates` → `/plugin install crew-mates@crew-mates` → `/crew-init` on a throwaway project, from a clean Claude Code profile — cannot be scripted in this plan, run manually once published.
 - `crew/TESTS/IA/marketplace-plugin.md` (🤖): re-run `python scripts/dev/verify_plugin_package.py` as the automated regression check; also have an agent actually run `/crew-init` end-to-end against a scratch directory with `CLAUDE_PLUGIN_ROOT` pointed at this repo, then run `python check_placeholders.py` in that scratch dir after resolving placeholders, expecting exit 0.
 - Follow-up (separate task, not this plan): self-install the plugin locally (`/plugin marketplace add .` from this repo) and retire the now-duplicated `.claude/skills/crew-*`, `.claude/agents/`, `crew/crew_hook.py`, `crew/spec_to_task_hook.py`, and the crew-related entries in `.claude/settings.json`, so this repo dogfoods itself through the same plugin path everyone else uses.
 - `/crew-close-task` on `crew/CURRENT_TASKS/marketplace-plugin.md` once the above testing is done — historize in `HISTORIQUE.md`, file the two test checklists, remove the task file.

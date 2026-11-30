@@ -60,7 +60,7 @@ One entry per **active session** (not per task slug, as today):
     "<session_id>": {
       "batch": "Batch A — Auth",
       "tasks": ["auth-refactor.md"],
-      "worktree": "../claude-crew-batch-auth",
+      "worktree": "../crew-mates-batch-auth",
       "branch": "crew/batch-auth",
       "since": "2026-08-22T14:00:00"
     }

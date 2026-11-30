@@ -1,14 +1,14 @@
-# Audit — claude-crew vs ECC 2.2.0 plugin (tokens & responsiveness)
+# Audit — crew-mates vs ECC 2.2.0 plugin (tokens & responsiveness)
 
 Date: 2026-10-01. Goal: identify what ECC does to consume less context /
-respond faster, and what claude-crew needs to complement.
+respond faster, and what crew-mates needs to complement.
 Measurements taken on this repo (Windows 11, Python 3.12, Node). The problems
 found are recorded in `crew/PROBLEMS/` (one file per problem),
 and the trade-offs come from the `architect` persona.
 
 ## 1. Orders of magnitude
 
-| | claude-crew | ECC 2.2.0 |
+| | crew-mates | ECC 2.2.0 |
 |---|---|---|
 | Agents / skills / commands | 4 (6 on origin/main) / 8 / 0 | 68 / 286 / 94 |
 | CLAUDE.md loaded every session | `template/CLAUDE.md` 2955 words (~4k tokens) | ~600 words (3.9 KB) |
@@ -24,7 +24,7 @@ ECC is not a model of frugality in itself: its skills listing costs
 and `observe` is registered twice. What we should borrow from it are
 **mechanisms**, not its volume.
 
-## 2. claude-crew measurements
+## 2. crew-mates measurements
 
 - PreToolUse hook (`Bash|Edit|Write|MultiEdit`): 540-1200 ms per tool
   call. Bare Python startup: 500-1000 ms; `python -I -S` ~800 ms; bare

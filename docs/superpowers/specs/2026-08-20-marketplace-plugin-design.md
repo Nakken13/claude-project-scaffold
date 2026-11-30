@@ -1,13 +1,13 @@
-# claude-crew as a Claude Code marketplace plugin
+# crew-mates as a Claude Code marketplace plugin
 
 ## Goal
 
-Publish `claude-crew` as an installable Claude Code **plugin**, distributed
+Publish `crew-mates` as an installable Claude Code **plugin**, distributed
 via a **marketplace** hosted in this same repo, so anyone can run:
 
 ```
-/plugin marketplace add Nakken13/claude-crew
-/plugin install claude-crew@claude-crew
+/plugin marketplace add Nakken13/crew-mates
+/plugin install crew-mates@crew-mates
 /crew-init
 ```
 
@@ -36,7 +36,7 @@ copied into the target project. `crew-init` only writes the minimal
 per-project data: filled-in root docs + empty `crew/` task folders.
 
 ```
-claude-crew (repo root = marketplace source)
+crew-mates (repo root = marketplace source)
 ├── .claude-plugin/
 │   ├── plugin.json          # manifest: name, version, description, license
 │   └── marketplace.json     # lists this plugin as the repo's marketplace entry
@@ -91,10 +91,10 @@ itself), not part of the crew product surface advertised in the README's
 ## Components
 
 - **`plugin.json`** — standard Claude Code plugin manifest: `name:
-  "claude-crew"`, `description`, `version` (start `0.1.0` — see Versioning),
+  "crew-mates"`, `description`, `version` (start `0.1.0` — see Versioning),
   `author`, `license: "MIT"`, `homepage` pointing at the GitHub repo.
 - **`marketplace.json`** — single-plugin marketplace listing, `name:
-  "claude-crew"`, source `.` (this repo), pointing at the plugin above.
+  "crew-mates"`, source `.` (this repo), pointing at the plugin above.
 - **`hooks/hooks.json`** — declares exactly the two advertised hooks:
   - `Stop` and `SessionEnd` → `${CLAUDE_PLUGIN_ROOT}/scripts/crew_hook.py`
   - `PostToolUse` (matcher `Write`) → `${CLAUDE_PLUGIN_ROOT}/scripts/spec_to_task_hook.py`
@@ -123,9 +123,9 @@ between `crew/*` folders in the *target* project exactly as documented in
 that project's own `CLAUDE.md`. The only new flow is install-time:
 
 ```
-/plugin marketplace add Nakken13/claude-crew
+/plugin marketplace add Nakken13/crew-mates
   -> Claude Code reads .claude-plugin/marketplace.json from this repo
-/plugin install claude-crew@claude-crew
+/plugin install crew-mates@crew-mates
   -> plugin files (skills/, agents/, hooks/, scripts/, template/) become
      available in the installing session via ${CLAUDE_PLUGIN_ROOT}
 /crew-init (in target project)
@@ -137,7 +137,7 @@ that project's own `CLAUDE.md`. The only new flow is install-time:
 ## Error handling
 
 - `crew-init` run without the plugin installed: detect `${CLAUDE_PLUGIN_ROOT}`
-  unset/unresolvable, tell the user to `/plugin install claude-crew@claude-crew`
+  unset/unresolvable, tell the user to `/plugin install crew-mates@crew-mates`
   first, do not partially copy files.
 - `crew-init` run on a project that already has a filled `CLAUDE.md`/`crew/`:
   unchanged existing behavior (refuse to overwrite, point to `/crew-status`).
@@ -167,7 +167,7 @@ packaging unblocks but does not implement.
 
 🖱️ (DEV, manual):
 - End-to-end from a clean Claude Code profile: `/plugin marketplace add
-  Nakken13/claude-crew`, `/plugin install claude-crew@claude-crew`,
+  Nakken13/crew-mates`, `/plugin install crew-mates@crew-mates`,
   `/crew-init` on a throwaway project, confirm skills/agents/hooks all
   resolve and fire correctly from the plugin install (not a local copy).
 - Confirm `crew-new-task`, `crew-close-task`, `crew-status`, `crew-start`
@@ -180,7 +180,7 @@ packaging unblocks but does not implement.
   `crew/CLAUDE_CONTEXT/TESTS_DONE/rename-organized-to-crew.md` (removed from
   HEAD later; still present in older commits, which would need a history
   rewrite + force-push to purge).
-- Renaming the GitHub remote itself from `organized` to `claude-crew`
+- Renaming the GitHub remote itself from `organized` to `crew-mates`
   (currently `origin` still points at `Nakken13/organized.git`) — separate,
   optional cleanup, not required for the plugin/marketplace to work.
 - The full scaffold-update mechanism for already-bootstrapped projects
