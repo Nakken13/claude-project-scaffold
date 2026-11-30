@@ -24,7 +24,7 @@ unresolved by oversight.
 0. **Check the plugin installation**: if `${CLAUDE_PLUGIN_ROOT}` is not defined or
    does not resolve to an existing directory, this skill is running outside a
    plugin context — stop immediately and tell the user to install the plugin
-   first (`/plugin marketplace add Nakken13/claude-crew` then
+   first (`/plugin marketplace add Nakken13/crew-mates` then
    `/plugin install crew-mates@crew-mates`) before rerunning `/crew-init`. Never
    attempt a partial copy in this case.
 1. **Copy** to the project root (without overwriting a file already present and

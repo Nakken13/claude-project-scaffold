@@ -9,8 +9,8 @@
 Tasks live as Markdown files, every new session knows what is in progress, and a hook refuses writes that would collide. Eight specialist agents (CEO, architect, designer, legal…) are on call, and you can run them in parallel.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNakken13%2Fclaude-crew%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue)](./CHANGELOG.md)
-[![CI](https://github.com/Nakken13/claude-crew/actions/workflows/ci.yml/badge.svg)](https://github.com/Nakken13/claude-crew/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNakken13%2Fcrew-mates%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue)](./CHANGELOG.md)
+[![CI](https://github.com/Nakken13/crew-mates/actions/workflows/ci.yml/badge.svg)](https://github.com/Nakken13/crew-mates/actions/workflows/ci.yml)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#3-what-is-in-the-box)
 [![Zero-Token Mods: 12](https://img.shields.io/badge/zero--token%20mods-12-00C4B4.svg)](#-zero-token-mods)
 [![Built for Claude Code](https://img.shields.io/badge/built%20for-Claude%20Code-5A45FF.svg)](https://github.com/anthropics/claude-code)
@@ -94,7 +94,7 @@ Two kinds of parallelism, and you can use both at once:
 **1. Install the plugin** (in Claude Code):
 
 ```text
-/plugin marketplace add Nakken13/claude-crew
+/plugin marketplace add Nakken13/crew-mates
 /plugin install crew-mates@crew-mates
 ```
 
@@ -117,7 +117,7 @@ It creates the `crew/` folder, detects your stack, fills every `<placeholder>` w
 Commit the plan (`git add -A && git commit -m "Plan the two tasks"`), then run `/crew-start` in two terminals. Each session takes a different batch and works in its own worktree.
 
 > [!TIP]
-> Prefer not to type the install commands? Paste this into Claude Code: *"Install the crew-mates plugin (marketplace add Nakken13/claude-crew, then install crew-mates@crew-mates), then run /crew-init here."*
+> Prefer not to type the install commands? Paste this into Claude Code: *"Install the crew-mates plugin (marketplace add Nakken13/crew-mates, then install crew-mates@crew-mates), then run /crew-init here."*
 
 <details>
 <summary><b>Other ways to install, and what the two names mean</b></summary>
@@ -127,8 +127,8 @@ Commit the plan (`git add -A && git commit -m "Plan the two tasks"`), then run `
 **Manual clone ("Option C", no plugin system).** The marketplace install above is Option A and the paste-a-prompt tip is Option B. Skills, agents and Python hooks are copied straight into the project. The 12 in-process mods need the plugin (above).
 
 ```bash
-git clone https://github.com/Nakken13/claude-crew.git
-cp -r claude-crew/{CLAUDE.md,AGENTS.md,PRODUCT.md,CONTRIBUTING.md,SECURITY.md,crew,.claude} your-project/
+git clone https://github.com/Nakken13/crew-mates.git
+cp -r crew-mates/{CLAUDE.md,AGENTS.md,PRODUCT.md,CONTRIBUTING.md,SECURITY.md,crew,.claude} your-project/
 ```
 
 Open `your-project` in Claude Code and run `/crew-init`.
@@ -136,7 +136,7 @@ Open `your-project` in Claude Code and run `/crew-init`.
 **Try a local clone without installing:**
 
 ```bash
-claude --plugin-dir /path/to/claude-crew     # one-off session, no install
+claude --plugin-dir /path/to/crew-mates     # one-off session, no install
 ```
 
 **Why `crew-mates@crew-mates`?** The first is the plugin, the second the marketplace that serves it (`name` in `.claude-plugin/marketplace.json`). A plugin can only be installed through a marketplace.
@@ -466,12 +466,12 @@ Do it only once **every collaborator** has updated the plugin: an older version 
 
 <br>
 
-The plugin was renamed `crew-mates` (the `claude-` prefix is reserved). The GitHub repo and every `/crew-*` command are unchanged. Once per machine:
+The plugin was renamed `crew-mates` (the `claude-` prefix is reserved). Every `/crew-*` command is unchanged. (The GitHub repo was renamed `crew-mates` later, in 1.7.1.) Once per machine:
 
 ```text
 /plugin uninstall claude-crew
 /plugin marketplace remove claude-crew
-/plugin marketplace add Nakken13/claude-crew
+/plugin marketplace add Nakken13/crew-mates
 /plugin install crew-mates@crew-mates
 ```
 
@@ -547,7 +547,7 @@ The diagrams in [`media/`](./media) are Excalidraw scenes (`*.excalidraw`): open
 
 Issues and PRs welcome, see [`CONTRIBUTING.md`](./CONTRIBUTING.md). If crew-mates saves you a merge conflict, a ⭐ helps other people find it.
 
-[![GitHub stars](https://img.shields.io/github/stars/Nakken13/claude-crew?style=social)](https://github.com/Nakken13/claude-crew)
+[![GitHub stars](https://img.shields.io/github/stars/Nakken13/crew-mates?style=social)](https://github.com/Nakken13/crew-mates)
 
 ## 📄 License
 

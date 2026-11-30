@@ -8,6 +8,7 @@ version numbers match the `version` field in
 
 ## [Unreleased]
 
+- **GitHub repo renamed `Nakken13/claude-crew` → `Nakken13/crew-mates` (1.7.1)** — install with `/plugin marketplace add Nakken13/crew-mates`. GitHub redirects the old URL, so existing installs keep working; plugin and marketplace names (`crew-mates@crew-mates`) are unchanged.
 - **`/crew-collab sync` (1.7.0)** — new `crew_hook.py collab sync`, to run after a pull: fetches the claims (`git pull` never fetches `refs/crew/claims`), sets aside the tasks whose owner is known (a live claim, else the `Owner :` line, else the claim author), releases those a claim or `Owner :` line makes yours (a hand-set `ignore add` owner is never overridden by authorship alone), and lists who has how many tasks. Unlike `ignore snapshot`, a task with no known owner stays yours (`unmarked`). Refused when collab mode is off.
 - **Fix: a colleague's closed task no longer counts (1.7.0)** — `collab status` kept counting ignored entries whose task file was gone.
 - **Fix: a colleague's started task is no longer also counted as yours (1.7.0)**; `Owner: TBD` / `none` / `-` is no longer read as a person.
